@@ -310,14 +310,24 @@
       const on = t.id === 'tab-' + key;
       t.classList.toggle('is-on', on);
       t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
     });
-    if (push && location.hash !== '#' + key) history.replaceState(null, '', '#' + key);
+    if (push && location.hash !== '#' + key) {
+      try { history.pushState(null, '', '#' + key); } catch (e) { location.hash = key; }
+    }
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   };
 
   tabs.forEach((t) => {
     t.addEventListener('click', () => show(t.id.replace('tab-', ''), true));
+  });
+
+  window.addEventListener('popstate', () => {
+    const key = (location.hash || '').replace('#', '');
+    show(views[key] ? key : 'find', false);
+  });
+  window.addEventListener('hashchange', () => {
+    const key = (location.hash || '').replace('#', '');
+    show(views[key] ? key : 'find', false);
   });
 
   /* ───────── 글씨 크기 ───────── */
