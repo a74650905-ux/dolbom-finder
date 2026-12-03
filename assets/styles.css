@@ -478,7 +478,7 @@ section[role="tabpanel"]:focus { outline: none; }
 .alloc-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .alloc-input input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
 .unit { font-size: .88rem; font-weight: 700; color: var(--muted); }
-.alloc-hint { margin-top: 8px; font-size: .8rem; color: var(--muted); text-align: right; }
+.alloc-hint { margin-top: 8px; font-size: .8rem; color: var(--muted); text-align: left; word-break: keep-all; }
 
 .stat-row {
   display: flex; gap: 0;
@@ -496,7 +496,7 @@ section[role="tabpanel"]:focus { outline: none; }
 .stat-v.is-over { color: var(--warn); }
 .voucher-bar { margin-top: 12px; height: 10px; }
 .progress span.is-over { background: var(--warn); }
-.voucher-note { margin-top: 8px; font-size: .82rem; color: var(--muted); }
+.voucher-note { margin-top: 8px; font-size: .82rem; color: var(--muted); word-break: keep-all; }
 .voucher-note.is-over { color: var(--warn); font-weight: 700; }
 
 .jform {

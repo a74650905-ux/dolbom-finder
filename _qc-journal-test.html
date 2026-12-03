@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>돌봄 찾기 — 경기도 활동지원 기관·신청 안내</title>
+<title>돌봄 찾기 — 활동지원 기관·신청 안내·돌봄 일지</title>
 <meta name="description" content="경기도 장애인 활동지원 기관을 거리순으로 찾고, 신청 5단계와 서류 9종 체크리스트, 이사할 때 수급자격, 매달 쓴 돌봄 시간을 한 화면에서 확인하세요. 공공데이터 기준.">
 <meta name="theme-color" content="#f4f6f5">
 <meta property="og:title" content="돌봄 찾기 — 우리 동네 활동지원 기관과 신청 안내">
@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/pretendard-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=8">
+<link rel="stylesheet" href="assets/styles.css?v=9">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -548,74 +548,47 @@
   <p class="foot-small">데이터 기준 2026-01-22 (누림센터) / 2026-12-03 (전자바우처)</p>
 </footer>
 
-<script src="assets/app.js?v=8" defer></script>
+<script src="assets/app.js?v=9" defer></script>
 
 <pre id="qc-out" style="white-space:pre-wrap;font:12px/1.5 monospace;padding:12px;background:#fff"></pre>
 <script>
-window.addEventListener('load', () => setTimeout(runQC, 400));
+window.addEventListener('load', () => setTimeout(runQC, 500));
 function runQC() {
   const out = [];
   const log = (k, v) => out.push(k + '=' + JSON.stringify(v));
   const q = (s) => document.querySelector(s);
-  const setv = (s, v, ev) => { const el = q(s); el.value = v; if (ev) el.dispatchEvent(new Event(ev, { bubbles: true })); };
-  try { localStorage.removeItem('dolbom.journal'); localStorage.removeItem('dolbom.journal.alloc'); } catch (e) {}
-  // 1) 시간 자동 계산
-  setv('#entry-date', '2026-12-01');
-  setv('#entry-start', '09:00', 'change');
-  setv('#entry-end', '11:00', 'change');
-  log('min_after_times', q('#entry-min').value);
-  log('hint_after_times', q('#min-hint').textContent);
-  // 2) 다음 날 넘김
-  setv('#entry-start', '22:00', 'change');
-  setv('#entry-end', '01:00', 'change');
-  log('min_overnight', q('#entry-min').value);
-  log('hint_overnight', q('#time-hint').textContent);
-  // 3) 직접 보정
-  const minEl = q('#entry-min');
-  minEl.value = '90';
-  minEl.dispatchEvent(new Event('input', { bubbles: true }));
-  log('min_manual', minEl.value);
-  // 4) 저장 1건
-  setv('#entry-start', '09:00', 'change');
-  setv('#entry-end', '11:00', 'change');
-  q('#entry-memo').value = '이동지원, 식사보조';
-  q('#entry-form').requestSubmit();
-  log('after_save1_entries', JSON.parse(localStorage.getItem('dolbom.journal') || '[]').length);
-  log('after_save1_used', q('#used-value').textContent);
-  log('after_save1_left', q('#left-value').textContent);
-  log('after_save1_count', q('#entry-count').textContent);
-  log('after_save1_list', q('#journal-list').children.length);
-  // 5) 두 번째 저장 (다른 날)
-  setv('#entry-date', '2026-12-03');
-  setv('#entry-start', '13:00', 'change');
-  setv('#entry-end', '14:30', 'change');
-  setv('#entry-type', '방문목욕');
-  q('#entry-form').requestSubmit();
-  // 6) 세 번째 저장 (일지만 있는 기록)
-  setv('#entry-date', '2026-12-02');
-  setv('#entry-start', '10:00', 'change');
-  setv('#entry-end', '12:30', 'change');
-  setv('#entry-type', '활동보조');
-  q('#entry-form').requestSubmit();
-  log('after_save3_entries', JSON.parse(localStorage.getItem('dolbom.journal') || '[]').length);
-  log('after_save3_used', q('#used-value').textContent);
-  log('after_save3_count', q('#entry-count').textContent);
-  // 7) 배정 시간 변경
-  const alloc = q('#alloc-hours');
-  alloc.value = '100';
-  alloc.dispatchEvent(new Event('input', { bubbles: true }));
-  log('alloc_saved', localStorage.getItem('dolbom.journal.alloc'));
-  log('left_after_alloc', q('#left-value').textContent);
-  log('progress_now', q('#voucher-progress').getAttribute('aria-valuenow'));
-  // 8) 월 이동
-  q('#month-prev').click();
-  log('prev_month_label', q('#month-label').textContent);
-  log('prev_month_count', q('#entry-count').textContent);
-  q('#month-next').click();
-  log('back_month_label', q('#month-label').textContent);
-  // 9) 요약 텍스트 구성 확인 (버튼 누르지 않고 미리보기 경로 대신 클릭 후 확인)
-  out.push('=== DONE ===');
-  q('#qc-out').textContent = out.join('\n');
+  const finish = () => { out.push('=== DONE ==='); q('#qc-out').textContent = out.join('\n'); };
+  // 1) 요약 복사 텍스트 가로채기
+  try {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: (t) => { window.__copied = t; return Promise.resolve(); } },
+    });
+  } catch (e) { log('clipboard_override_error', String(e)); }
+  q('#copy-summary').click();
+  setTimeout(() => {
+    log('copied_summary', window.__copied || null);
+    // 2) 탭 구분 표 붙여넣기 대조 (여러 달 + 시간 차이 포함)
+    const sample = [
+      '결제일\t서비스구분\t제공기관\t이용시간\t결제금액',
+      '2026-12-01 09:00 ~ 10:30\t활동보조\t행복재가센터\t1시간 30분\t18,000원',
+      '2026.12.03 13:00 ~ 14:30\t방문목욕\t늘봄복지관\t1시간 30분\t18,000원',
+      '2026/12/04\t방문간호\t한빛간호센터\t45분\t13,500원',
+      '2026-11-20\t활동보조\t행복재가센터\t1.5시간\t18,000원'
+    ].join('\n');
+    q('#cmp-text').value = sample;
+    q('#cmp-run').click();
+    log('cmp_head', q('.cmp-head').textContent);
+    const blocks = Array.from(document.querySelectorAll('.cmp-block'));
+    log('cmp_block_count', blocks.length);
+    blocks.forEach((b, i) => {
+      log('block' + i + '_month', b.querySelector('.cmp-month').textContent);
+      log('block' + i + '_counts', Array.from(b.querySelectorAll('.cmp-n')).map((n) => n.textContent));
+      log('block' + i + '_verdict', b.querySelector('.cmp-verdict').textContent);
+    });
+    log('cmp_add_buttons', document.querySelectorAll('#cmp-result [data-add]').length);
+    finish();
+  }, 300);
 }
 </script>
 
