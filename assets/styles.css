@@ -39,6 +39,7 @@
 }
 
 html.large { font-size: 19px; }
+html { scroll-padding-bottom: calc(var(--tabbar-h) + 20px + env(safe-area-inset-bottom)); }
 
 * { box-sizing: border-box; }
 

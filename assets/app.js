@@ -611,6 +611,8 @@
   const jRenderAll = () => {
     jRenderSummary();
     jRenderList();
+    const cmp = $('#cmp-result');
+    if (J.parsed && cmp && !cmp.hidden) renderCompare(J.parsed);
   };
 
   const jFormDefaults = (keep) => {
