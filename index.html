@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>돌봄 찾기 — 경기도 활동지원 기관·신청 안내</title>
-<meta name="description" content="경기도 장애인 활동지원 기관을 거리순으로 찾고, 신청 5단계와 서류 9종 체크리스트, 이사할 때 수급자격이 어떻게 되는지 한 화면에서 확인하세요. 공공데이터 기준.">
+<meta name="description" content="경기도 장애인 활동지원 기관을 거리순으로 찾고, 신청 5단계와 서류 9종 체크리스트, 이사할 때 수급자격, 매달 쓴 돌봄 시간을 한 화면에서 확인하세요. 공공데이터 기준.">
 <meta name="theme-color" content="#f4f6f5">
 <meta property="og:title" content="돌봄 찾기 — 우리 동네 활동지원 기관과 신청 안내">
-<meta property="og:description" content="경기도 활동지원 기관 거리순 검색 · 신청 5단계 · 서류 9종 체크리스트 · 이사 시 전출입 안내">
+<meta property="og:description" content="경기도 활동지원 기관 거리순 검색 · 신청 5단계 · 서류 9종 체크리스트 · 이사 시 전출입 안내 · 돌봄 일지">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/pretendard-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=5">
+<link rel="stylesheet" href="assets/styles.css?v=6">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -41,7 +41,7 @@
 <main id="main">
 
   <!-- ═════════ 기관 찾기 ═════════ -->
-  <section id="view-find" role="tabpanel" aria-labelledby="tab-find" tabindex="-1">
+  <section id="view-find" role="tabpanel" aria-labelledby="tab-find" tabindex="-1" hidden>
 
     <div class="search-row">
       <label class="sr-only" for="q">기관 이름이나 주소로 찾기</label>
@@ -287,6 +287,153 @@
     </details>
   </section>
 
+  <!-- ═════════ 돌봄 일지 ═════════ -->
+  <section id="view-journal" role="tabpanel" aria-labelledby="tab-journal" tabindex="-1">
+
+    <div class="privacy-note">
+      <h2 class="privacy-k">내 기기 안에만 저장돼요</h2>
+      <p class="privacy-body">개인 확인·정산 대조용 수첩이며, 전자바우처·돌봄 포털에 자동 전송되지 않습니다. 입력한 내용은 내 기기(브라우저) 안에만 저장됩니다.</p>
+      <a class="portal-link" href="https://www.socialservice.or.kr/" target="_blank" rel="noopener">전자바우처(socialservice.or.kr) 내역 확인하기</a>
+    </div>
+
+    <section class="voucher" aria-labelledby="month-label">
+      <div class="month-nav">
+        <button type="button" class="month-btn" id="month-prev">
+          <span aria-hidden="true">◀</span><span class="sr-only">이전 달</span>
+        </button>
+        <p class="month-label" id="month-label" aria-live="polite">이번 달</p>
+        <button type="button" class="month-btn" id="month-next">
+          <span aria-hidden="true">▶</span><span class="sr-only">다음 달</span>
+        </button>
+      </div>
+
+      <div class="alloc-row">
+        <label class="alloc-label" for="alloc-hours">이번 달 배정 시간</label>
+        <span class="alloc-input">
+          <input id="alloc-hours" type="number" inputmode="numeric" min="0" max="744" step="1" value="120" aria-describedby="alloc-hint">
+          <span class="unit">시간</span>
+        </span>
+      </div>
+      <p class="alloc-hint" id="alloc-hint">기관과 계약한 월 한도로 바꿔 두면 남은 시간이 저절로 계산돼요.</p>
+
+      <div class="stat-row">
+        <div class="stat">
+          <span class="stat-k">기록 합계 (사용)</span>
+          <strong class="stat-v" id="used-value">0분</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-k">남은 시간</span>
+          <strong class="stat-v" id="left-value">120시간</strong>
+        </div>
+      </div>
+      <div class="progress voucher-bar" role="progressbar" aria-label="배정 시간 대비 사용 시간" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="voucher-progress">
+        <span id="voucher-bar"></span>
+      </div>
+      <p class="voucher-note" id="voucher-note">이번 달 기록이 아직 없어요. 아래에서 첫 기록을 남겨 보세요.</p>
+    </section>
+
+    <details class="cmp-card">
+      <summary>
+        <span class="cmp-title">전자바우처 내역 붙여넣기 대조</span>
+        <span class="cmp-sub">복사한 표를 붙이면 내 일지와 맞는지 확인해 드려요</span>
+      </summary>
+      <div class="cmp-body">
+        <p class="cmp-lead">전자바우처에서 결제·이용 내역 표를 드래그해 복사한 뒤 아래에 붙여넣으세요. 붙여넣은 내용은 이 브라우저 안에서만 계산되고 어디로도 보내지 않아요.</p>
+        <label class="sr-only" for="cmp-text">전자바우처 내역 붙여넣기</label>
+        <textarea class="field-input cmp-text" id="cmp-text" rows="5" placeholder="예)&#10;2026-12-01 09:00 ~ 11:00  활동보조  행복재가센터  2시간&#10;2026.12.03  13:00 ~ 14:30  방문목욕  1시간 30분"></textarea>
+        <button type="button" class="btn primary cmp-run" id="cmp-run">내역 분석 · 일지 대조</button>
+        <p class="form-error" id="cmp-error" role="alert" hidden></p>
+        <div class="cmp-result" id="cmp-result" aria-live="polite" hidden></div>
+      </div>
+    </details>
+
+    <section class="jform" aria-labelledby="entry-form-title">
+      <h2 id="entry-form-title">일지 쓰기</h2>
+      <form id="entry-form" novalidate>
+        <div class="field">
+          <label class="field-label" for="entry-date">날짜</label>
+          <input class="field-input" id="entry-date" type="date" required>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="time-label">시작 · 종료 시간</span>
+          <div class="time-row">
+            <input class="field-input" id="entry-start" type="time" step="300" aria-labelledby="time-label">
+            <span class="time-sep" aria-hidden="true">~</span>
+            <input class="field-input" id="entry-end" type="time" step="300" aria-labelledby="time-label">
+          </div>
+          <p class="field-hint" id="time-hint">종료가 시작보다 이르면 다음 날 끝난 것으로 계산해요.</p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="entry-min">소요 시간</label>
+          <div class="min-row">
+            <input class="field-input" id="entry-min" type="number" inputmode="numeric" min="1" max="1440" step="5" aria-describedby="min-hint">
+            <span class="unit">분</span>
+          </div>
+          <p class="field-hint" id="min-hint">시간을 넣으면 자동으로 계산돼요. 실제와 다르면 직접 고쳐 주세요.</p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="entry-type">구분</label>
+          <div class="select-wrap">
+            <select class="field-input" id="entry-type">
+              <option>활동보조</option>
+              <option>방문목욕</option>
+              <option>방문간호</option>
+              <option>기타 돌봄</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="entry-memo">메모 <span class="field-opt">(선택)</span></label>
+          <textarea class="field-input" id="entry-memo" rows="2" maxlength="120" placeholder="예: 이동지원, 식사보조, 특이사항"></textarea>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary" id="entry-save">저장</button>
+          <button type="button" class="btn ghost" id="entry-cancel" hidden>취소</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="jlist-head">
+      <h2 id="journal-list-title">이번 달 일지</h2>
+      <span class="jcount" id="entry-count">0건</span>
+    </div>
+    <ul class="jlist" id="journal-list" aria-labelledby="journal-list-title"></ul>
+    <div class="jempty" id="journal-empty">
+      <p class="jempty-title">아직 적은 기록이 없어요.</p>
+      <p class="jempty-body">위 일지 쓰기에서 날짜와 시간을 넣고 저장해 보세요.</p>
+    </div>
+
+    <section class="note-card">
+      <h2>월말 정산에 쓰기</h2>
+      <p>이번 달 기록을 카톡·메모장에 붙여넣거나, 엑셀에서 열 수 있는 파일로 내려받아요.</p>
+      <div class="export-row">
+        <button type="button" class="btn" id="copy-summary">요약 복사</button>
+        <button type="button" class="btn" id="save-csv">CSV 저장</button>
+      </div>
+      <p class="export-hint">CSV는 엑셀에서 바로 열려요. 복사한 요약은 기관 정산서와 대조할 때 붙여넣으세요.</p>
+      <pre class="summary-preview" id="summary-preview" hidden tabindex="0" aria-label="복사할 요약 내용"></pre>
+    </section>
+
+    <p class="check-save">적은 내용은 이 브라우저에 저장돼요. 폰을 바꾸거나 인터넷 기록을 지우면 사라지니, 월말에는 요약을 복사해 두세요.</p>
+
+    <details class="src">
+      <summary>이 일지는 무엇을 하나요?</summary>
+      <ul>
+        <li>매달 쓴 활동지원 시간을 직접 적어 두고, 배정 시간에서 얼마나 남았는지 보는 <strong>개인 확인용 수첩</strong>입니다.</li>
+        <li>전자바우처·돌봄 포털, 기관, 시·군·구로 <strong>아무것도 보내지 않습니다</strong>. 서버도 쓰지 않아 적은 내용은 이 브라우저 안에만 있습니다.</li>
+        <li>정산 금액은 기관이 전자바우처에 기록한 내용으로 정해집니다. 이 일지는 그 기록과 내가 적은 것이 맞는지 대조하는 데 쓰세요.</li>
+        <li>배정 시간은 기관 계약서·결정통지서의 월 한도를 적어 두세요. 처음 값 120시간은 예시일 뿐입니다.</li>
+      </ul>
+    </details>
+  </section>
+
   <!-- ═════════ 이사했어요 ═════════ -->
   <section id="view-move" role="tabpanel" aria-labelledby="tab-move" tabindex="-1" hidden>
 
@@ -363,7 +510,15 @@
 </main>
 
 <nav class="tabbar" role="tablist" aria-label="화면 전환">
-  <button type="button" class="tab is-on" role="tab" id="tab-find" aria-controls="view-find" aria-selected="true">
+  <button type="button" class="tab is-on" role="tab" id="tab-journal" aria-controls="view-journal" aria-selected="true">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 4.5h11.5A2.5 2.5 0 0 1 19 7v12.5H5Z"/>
+      <path d="M5 4.5A1.5 1.5 0 0 0 3.5 6v13.5H19"/>
+      <path d="M8 9h7M8 12.5h7M8 16h4"/>
+    </svg>
+    <span>돌봄 일지</span>
+  </button>
+  <button type="button" class="tab" role="tab" id="tab-find" aria-controls="view-find" aria-selected="false">
     <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>
     </svg>
@@ -386,11 +541,13 @@
   </button>
 </nav>
 
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
 <footer class="foot">
   <p>돌봄 찾기는 공개된 공공데이터로 만든 무료 안내 도구입니다. 신청·결정은 주민센터와 국민연금공단, 시·군·구가 합니다.</p>
   <p class="foot-small">데이터 기준 2026-01-22 (누림센터) / 2026-12-03 (전자바우처)</p>
 </footer>
 
-<script src="assets/app.js?v=5" defer></script>
+<script src="assets/app.js?v=6" defer></script>
 </body>
 </html>
