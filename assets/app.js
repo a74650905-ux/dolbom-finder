@@ -88,11 +88,14 @@
     top.className = 'card-top';
     const h = document.createElement('h3');
     h.textContent = a.n;
-    const d = document.createElement('span');
-    d.className = 'dist' + (km == null ? ' none' : '');
-    d.textContent = km == null ? '거리 미확인' : fmtDist(km);
-    if (km != null && org.label) d.title = org.label + '에서 직선거리';
-    top.append(h, d);
+    top.append(h);
+    if (km != null) {
+      const d = document.createElement('span');
+      d.className = 'dist';
+      d.textContent = fmtDist(km);
+      if (org.label) d.title = org.label + '에서 직선거리';
+      top.append(d);
+    }
 
     li.append(top);
 
@@ -247,6 +250,7 @@
       state.filter = 'all';
       state.shown = PAGE;
       $('#q').value = '';
+      $('#sgg').value = '';
       setSgg('');
       $$('.chip').forEach((x) => {
         const on = x.dataset.filter === 'all';
@@ -397,6 +401,9 @@
     render();
     syncSeg();
     initDocs();
+
+    const foot = document.querySelector('.foot-small');
+    if (foot) foot.textContent = '기관 ' + state.all.length + '곳 · 데이터 기준 2026-01-22 (누림센터) / 2026-12-03 (전자바우처)';
 
     const key = (location.hash || '').replace('#', '');
     show(views[key] ? key : 'find', false);
