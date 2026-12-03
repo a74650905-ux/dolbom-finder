@@ -512,10 +512,10 @@ section[role="tabpanel"]:focus { outline: none; }
   width: 100%; height: 48px; padding: 0 14px;
   border: 1px solid var(--line-strong); border-radius: var(--r-btn);
   background: var(--surface); color: var(--ink);
-  font: inherit; font-size: .95rem; appearance: none;
+  font: inherit; font-size: .95rem;
 }
 .field-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
-select.field-input { padding-right: 40px; cursor: pointer; }
+select.field-input { padding-right: 40px; cursor: pointer; appearance: none; }
 textarea.field-input { height: auto; min-height: 72px; padding: 12px 14px; line-height: 1.5; resize: vertical; }
 .field-input::placeholder { color: var(--muted); }
 .time-row { display: flex; align-items: center; gap: 8px; }
