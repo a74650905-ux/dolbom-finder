@@ -44,6 +44,7 @@ assets/app.js         검색·정렬·거리·체크리스트·탭 (프레임워
 assets/fonts/         Pretendard 400/700 서브셋
 data/agencies.json    기관 260곳 스냅샷
 favicon.svg
+mobile-preview.html   390px 화면을 나란히 띄워 보는 검수용 페이지(앱 동작과 무관)
 ```
 
 ## 갱신 방법
