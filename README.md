@@ -53,7 +53,7 @@ index.html            화면 뼈대(4개 탭) · head 메타와 JSON-LD · FAQ �
 robots.txt            크롤러 허용 규칙 + sitemap 위치
 sitemap.xml           배포 URL 1건
 og-image.png          공유 카드 1200×630
-assets/styles.css     스타일(색·간격 토큰은 :root 한 곳)
+assets/styles.css     스타일(색·간격 토큰은 :root 한 곳) — `details.note-card` FAQ 접기 규칙 포함
 assets/app.js         검색·정렬·거리·체크리스트·일지·대조·탭 (프레임워크 없음)
 assets/fonts/         Pretendard 400/700 서브셋
 data/agencies.json    기관 260곳 스냅샷
@@ -67,8 +67,8 @@ mobile-preview.html   390px 화면을 나란히 띄워 보는 검수용 페이�
 
 | 위치 | 내용 |
 |---|---|
-| `index.html` head | title·description·canonical·`robots`·Open Graph·Twitter 카드·JSON-LD(`WebSite`·`WebApplication`·`FAQPage`) |
-| `index.html` `<section id="faq">` | 화면에도 보이는 자주 묻는 질문 8문항 — JSON-LD 문구와 같은 문장으로 유지 |
+| `index.html` head | title·description(76자)·canonical·`robots`·Open Graph·Twitter 카드(`twitter:image:alt` 포함)·JSON-LD(`WebSite`·`WebApplication`·`FAQPage`) |
+| `index.html` `<section id="faq">` | 화면에도 보이는 자주 묻는 질문 8문항(`<details class="note-card">` 접기 카드, 첫 문항만 펼침) — JSON-LD 문구와 같은 문장으로 유지. 닫혀 있어도 본문 텍스트는 HTML에 그대로 남습니다(390px 기준 FAQ 높이 1,735px → 654px, 첫 문항 펼치면 798px). |
 | `robots.txt` · `sitemap.xml` · `og-image.png` | 배포 루트에 함께 올라갑니다(1200×630 공유 카드) |
 | `mobile-preview.html` | 내부 검수용이라 `noindex` + robots 에서 차단 |
 
