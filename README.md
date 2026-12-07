@@ -49,7 +49,10 @@
 ## 구조
 
 ```
-index.html            화면 뼈대(4개 탭)
+index.html            화면 뼈대(4개 탭) · head 메타와 JSON-LD · FAQ 섹션
+robots.txt            크롤러 허용 규칙 + sitemap 위치
+sitemap.xml           배포 URL 1건
+og-image.png          공유 카드 1200×630
 assets/styles.css     스타일(색·간격 토큰은 :root 한 곳)
 assets/app.js         검색·정렬·거리·체크리스트·일지·대조·탭 (프레임워크 없음)
 assets/fonts/         Pretendard 400/700 서브셋
@@ -57,6 +60,19 @@ data/agencies.json    기관 260곳 스냅샷
 favicon.svg
 mobile-preview.html   390px 화면을 나란히 띄워 보는 검수용 페이지(앱 동작과 무관)
 ```
+
+## 검색·AI 노출 (SEO · AEO · GEO)
+
+화면이 정적 HTML로 다 그려져 바로 읽히지만, 검색·AI가 앱의 성격과 자주 묻는 질문을 정확히 집어가도록 다음을 둡니다.
+
+| 위치 | 내용 |
+|---|---|
+| `index.html` head | title·description·canonical·`robots`·Open Graph·Twitter 카드·JSON-LD(`WebSite`·`WebApplication`·`FAQPage`) |
+| `index.html` `<section id="faq">` | 화면에도 보이는 자주 묻는 질문 8문항 — JSON-LD 문구와 같은 문장으로 유지 |
+| `robots.txt` · `sitemap.xml` · `og-image.png` | 배포 루트에 함께 올라갑니다(1200×630 공유 카드) |
+| `mobile-preview.html` | 내부 검수용이라 `noindex` + robots 에서 차단 |
+
+FAQ 문구를 고칠 때는 **`<section id="faq">` 본문과 JSON-LD `FAQPage` 를 함께** 고쳐야 합니다.
 
 ## 갱신 방법
 

@@ -1,0 +1,29 @@
+User-agent: *
+Allow: /
+
+# 검색·AI 크롤러의 수집과 인용을 허용합니다 (공개 안내용 웹앱).
+User-agent: Yeti
+Allow: /
+User-agent: Googlebot
+Allow: /
+User-agent: bingbot
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+# 390px 미리보기용 내부 검수 페이지 (색인 대상 아님)
+Disallow: /dolbom-finder/mobile-preview.html
+
+Sitemap: https://a74650905-ux.github.io/dolbom-finder/sitemap.xml
