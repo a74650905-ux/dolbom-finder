@@ -266,6 +266,27 @@ section[role="tabpanel"]:focus { outline: none; }
 .note-card p { margin-top: 8px; font-size: .92rem; color: var(--ink-2); }
 .note-card.warn { background: var(--warn-tint); box-shadow: none; border: 1px solid #f0d7b0; }
 .note-card.warn h2 { color: var(--warn); }
+
+/* FAQ 접기 카드 — 닫혀 있어도 본문 텍스트는 DOM에 남아 검색·AI가 읽습니다(FAQPage JSON-LD와 같은 문구). */
+details.note-card { padding: 0; }
+details.note-card > summary {
+  position: relative; display: block; min-height: 44px; cursor: pointer;
+  padding: 16px 44px 16px 18px; list-style: none;
+}
+details.note-card > summary::-webkit-details-marker { display: none; }
+details.note-card > summary::marker { content: ""; }
+details.note-card > summary h3 { font-size: 1rem; font-weight: 700; line-height: 1.45; }
+details.note-card > summary::after {
+  content: ""; position: absolute; right: 20px; top: 22px;
+  width: 8px; height: 8px;
+  border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform .18s var(--ease);
+}
+details.note-card[open] > summary::after { transform: rotate(-135deg); }
+details.note-card[open] > summary { border-bottom: 1px solid var(--line); }
+details.note-card > p { padding: 0 18px 17px; }
+
 .link-out {
   display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px;
   font-size: .92rem; font-weight: 700; color: var(--accent-strong);

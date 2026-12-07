@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>돌봄 찾기 — 활동지원 기관 찾기·신청 안내·돌봄 일지</title>
-<meta name="description" content="경기도 장애인 활동지원 기관 260곳을 거리순으로 찾고, 신청 5단계와 서류 9종 체크리스트, 2026년 본인부담금, 이사할 때 수급자격 이전, 매달 쓴 돌봄 시간 기록과 전자바우처 대조를 한 화면에서 확인하세요. 공공데이터 기준, 로그인 없음, 무료.">
+<meta name="description" content="경기도 활동지원 기관 260곳 거리순 검색, 신청 5단계·서류 9종, 본인부담금, 이사 시 수급 이전, 돌봄 일지·전자바우처 대조. 무료">
 <meta name="theme-color" content="#f4f6f5">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://a74650905-ux.github.io/dolbom-finder/">
@@ -22,9 +22,10 @@
 <meta name="twitter:title" content="돌봄 찾기 — 활동지원 기관과 신청 안내">
 <meta name="twitter:description" content="경기도 활동지원 기관 거리순 검색 · 신청 5단계 · 서류 9종 · 본인부담금 · 돌봄 일지와 전자바우처 대조">
 <meta name="twitter:image" content="https://a74650905-ux.github.io/dolbom-finder/og-image.png">
+<meta name="twitter:image:alt" content="돌봄 찾기 — 경기도 활동지원 기관 거리순 검색, 신청 5단계, 서류 9종, 돌봄 일지">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/pretendard-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=10">
+<link rel="stylesheet" href="assets/styles.css?v=11">
 
 <!-- 구조화 데이터 — 검색·AI가 앱의 성격과 자주 묻는 질문을 그대로 읽습니다. 아래 본문 FAQ와 같은 문구입니다. -->
 <script type="application/ld+json">
@@ -60,7 +61,7 @@
         "전자바우처 내역을 붙여넣어 돌봄 일지와 건별 대조, 누락분 일괄 추가"
       ],
       "isBasedOn": [
-        { "@type": "Dataset", "name": "경기도_시군별 장애인활동지원기관 현황 (경기데이터드림·누림센터)", "license": "공공데이터" },
+        { "@type": "Dataset", "name": "경기도_시군별 장애인활동지원기관 현황 (경기데이터드림·누림센터)", "url": "https://www.data.go.kr/data/15059079/openapi.do", "license": "공공데이터" },
         { "@type": "Dataset", "name": "한국사회보장정보원_사회서비스 제공기관 정보 검색", "url": "https://www.data.go.kr/data/15057683/openapi.do", "license": "이용허락범위 제한 없음" }
       ]
     },
@@ -636,45 +637,46 @@
     <section id="faq" aria-labelledby="faq-title">
       <h2 class="sec-title" id="faq-title">자주 묻는 질문</h2>
 
-      <div class="note-card">
-        <h3 style="font-size:1rem;font-weight:700">활동지원 신청은 어떤 순서로 하나요?</h3>
+      <details class="note-card" open>
+        <summary><h3>활동지원 신청은 어떤 순서로 하나요?</h3></summary>
         <p>주민센터에 서류를 내면 국민연금공단이 집으로 방문조사를 나오고, 시·군·구가 수급자격을 심의해 결과를 통지합니다. 마지막에 활동지원기관과 계약하면 서비스를 받습니다. 앱의 신청 안내 탭에서 5단계와 서류 9종 체크리스트를 하나씩 확인할 수 있습니다.</p>
-      </div>
+      </details>
 
-      <div class="note-card">
-        <h3 style="font-size:1rem;font-weight:700">신청할 때 챙길 서류는 무엇인가요?</h3>
+      <details class="note-card">
+        <summary><h3>신청할 때 챙길 서류는 무엇인가요?</h3></summary>
         <p>신청 안내 탭의 서류 9종 체크리스트에 정리돼 있습니다. 신분증과 장애인등록증처럼 직접 챙겨야 하는 서류, 행정 전산에서 확인되는 장애등록현황, 본인부담금을 매길 때 쓰는 의료급여·차상위계층 여부를 한 화면에서 체크할 수 있고, 체크한 내용은 이 브라우저에 저장됩니다.</p>
-      </div>
+      </details>
 
-      <div class="note-card">
-        <h3 style="font-size:1rem;font-weight:700">경기도에서 활동지원 기관은 어떻게 찾나요?</h3>
+      <details class="note-card">
+        <summary><h3>경기도에서 활동지원 기관은 어떻게 찾나요?</h3></summary>
         <p>기관 찾기 탭에서 경기도 31개 시·군·구 활동지원 기관 260곳을 시·군·구로 고르거나 내 위치로 가까운 순서로 찾고, 기관 이름·주소로도 검색할 수 있습니다. 방문목욕·방문간호 여부로 거르고 이름순·거리순으로 정렬하며, 기관 전화번호로 바로 전화를 걸 수 있습니다.</p>
-      </div>
+      </details>
 
-      <div class="note-card">
-        <h3 style="font-size:1rem;font-weight:700">활동지원 본인부담금은 얼마인가요?</h3>
+      <details class="note-card">
+        <summary><h3>활동지원 본인부담금은 얼마인가요?</h3></summary>
         <p>2026년 기준으로 생계·의료급여 수급자는 면제, 차상위계층은 월 2만원, 기준 중위소득 70% 이하는 4%, 120% 이하는 6%, 180% 이하는 8%, 180% 초과는 10%입니다. 월 한도액에 붙는 비율이고 2026년 본인부담 상한은 월 216,200원입니다.</p>
-      </div>
+      </details>
 
-      <div class="note-card">
-        <h3 style="font-size:1rem;font-weight:700">이사를 가면 활동지원을 다시 신청해야 하나요?</h3>
+      <details class="note-card">
+        <summary><h3>이사를 가면 활동지원을 다시 신청해야 하나요?</h3></summary>
         <p>2026년 장애인활동지원 사업안내 Ⅵ-1에 따르면 전출입이 생기면 수급정보와 신청정보가 전입지 행정동으로 자동 전송되고, 해당 월까지는 전출지 예산, 다음 달부터는 전입지 예산으로 지급됩니다. 새 지역 기관과 계약만 다시 하면 됩니다. 다만 현장에서 다시 신청하라는 안내를 받는 사례가 있어 전입지 주민센터와 기관에 전화로 한 번 확인하는 편이 좋습니다.</p>
-      </div>
+      </details>
 
-      <div class="note-card">
-        <h3 style="font-size:1rem;font-weight:700">돌봄 일지에 적은 내용은 어디에 저장되나요?</h3>
+      <details class="note-card">
+        <summary><h3>돌봄 일지에 적은 내용은 어디에 저장되나요?</h3></summary>
         <p>배정 시간, 일지, 메모는 서버가 아니라 지금 쓰는 브라우저(localStorage)에만 저장됩니다. 서버로 보내는 요청이 없고 로그인도 없으며 전자바우처·돌봄 포털로 자동 전송되지 않습니다. 폰이나 브라우저를 바꾸면 이어지지 않으니 필요하면 요약 복사로 남기거나 CSV로 저장하세요.</p>
-      </div>
+      </details>
 
-      <div class="note-card">
-        <h3 style="font-size:1rem;font-weight:700">전자바우처 내역과 돌봄 일지는 어떻게 대조하나요?</h3>
+      <details class="note-card">
+        <summary><h3>전자바우처 내역과 돌봄 일지는 어떻게 대조하나요?</h3></summary>
         <p>전자바우처 화면의 표를 복사해 돌봄 일지 탭의 대조 칸에 붙여넣으면 날짜, 시간 구간, 소요 시간, 구분을 읽어 일치·바우처에만(일지 누락)·일지에만·시간 차이 네 가지로 맞춰 줍니다. 일지에 없는 내역은 중복 없이 한 번에 추가할 수 있고, 붙여넣은 글도 브라우저 밖으로 나가지 않습니다.</p>
-      </div>
+      </details>
 
-      <div class="note-card">
-        <h3 style="font-size:1rem;font-weight:700">65세 이상 어르신 돌봄은 어디에서 찾나요?</h3>
+      <details class="note-card">
+        <summary><h3>65세 이상 어르신 돌봄은 어디에서 찾나요?</h3></summary>
         <p>노인장기요양보험으로 방문요양·방문목욕·방문간호를 받는 경우 기관은 국민건강보험공단의 장기요양기관 찾기에서 확인합니다. 돌봄 찾기는 장애인 활동지원에 초점을 맞춘 안내 도구입니다.</p>
-      </div>
+      </details>
+
     </section>
 
 </main>
